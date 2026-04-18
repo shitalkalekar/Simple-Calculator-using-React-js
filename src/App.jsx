@@ -1,16 +1,35 @@
 import Display from "./components/Display";
 import styles from "./App.module.css";
-import ButtonsContainer from "./components/ButtonsContainer"
-
+import ButtonsContainer from "./components/ButtonsContainer";
+import { useState } from "react";
 
 function App() {
-  return (
-    <div className={styles.calculator}>
-      <Display></Display>
-      <ButtonsContainer></ButtonsContainer>
-      </div>
+  const [calVal, setCalVal] = useState("");
+  const onButtonClick = (buttonText) => {
+    if (buttonText === "C") {
+      setCalVal("");
+    } else if (buttonText === "=") {
+      const result = eval(calVal);
+      setCalVal(result);
+    } else {
+      const newDisplayValue = calVal + buttonText;
+      setCalVal(newDisplayValue);
+    }
+  };
 
-      
+  return (
+    <>
+      <center>
+        <h1> Calculator</h1>
+        <div
+          style={{ backgroundColor: "#C4C4C4" }}
+          className={styles.calculator}
+        >
+          <Display displayValue={calVal}></Display>
+          <ButtonsContainer onButtonClick={onButtonClick}></ButtonsContainer>
+        </div>
+      </center>
+    </>
   );
 }
 
